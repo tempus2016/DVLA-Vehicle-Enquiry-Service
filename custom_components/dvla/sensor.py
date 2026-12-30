@@ -15,6 +15,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.util import slugify
 
 from .const import CONF_REG_NUMBER, DOMAIN
 from .coordinator import DVLACoordinator
@@ -120,7 +121,7 @@ class DVLASensor(CoordinatorEntity[DVLACoordinator], SensorEntity):
             configuration_url="https://github.com/jampez77/DVLA-Vehicle-Checker/",
         )
         self._attr_unique_id = f"{DOMAIN}-{name}-{description.key}".lower()
-        self.entity_id = f"sensor.{DOMAIN}_{name}_{description.key}".lower()
+        self.entity_id = f"sensor.{DOMAIN}_{slugify(name)}_{description.key}".lower()
         self.attrs: dict[str, Any] = {}
         self.entity_description = description
         self._state = None
